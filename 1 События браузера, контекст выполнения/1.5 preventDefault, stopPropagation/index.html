@@ -1,0 +1,34 @@
+<form id="name-form">
+  <input name="name" placeholder="Введите ваше имя">
+  <br>
+  <button>Подтвердить</button>
+</form>
+<p id="name-display"></p>
+<script>
+  document.getElementById("name-form").addEventListener("submit", event => {
+    event.preventDefault(); // предотвращает стандартное поведение браузера (перезагрузку страницы)
+    document.getElementById("name-display").textContent = `Ваше имя: ${event.target.elements[0].value}`;
+  });
+</script>
+
+
+<div id="top">
+  <ul id="list">
+    <li id="item">
+      Элемент с обработчиком
+    </li>
+  </ul>
+</div>
+<script>
+  ["top", "list", "item"].forEach(id => {
+    const element = document.getElementById(id);
+    element.addEventListener("click", event => {
+      // event.stopPropagation(); // останавливает выполнение события
+      console.log("Погружаюсь", id);
+    }, {capture: true});
+    element.addEventListener("click", event => {
+      event.stopImmediatePropagation(); // останавливает не только выполнение конкретного события, но и события рядом
+      console.log("Всплываю", id);
+    }, {capture: false});
+  });
+</script>

@@ -1,0 +1,17 @@
+{
+  "name": "catalog",
+  "description": "Products catalog",
+  "private": true,
+  "scripts": {
+    "build": "webpack"
+  },
+  "author": "Dima",
+  "dependencies": {
+    "navigo": "^8.11.1",
+    "redom": "^4.3.0"
+  },
+  "devDependencies": {
+    "webpack": "^5.101.3",
+    "webpack-cli": "^6.0.1"
+  }
+}

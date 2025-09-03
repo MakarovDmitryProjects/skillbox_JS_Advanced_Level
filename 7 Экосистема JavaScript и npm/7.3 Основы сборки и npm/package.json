@@ -1,0 +1,12 @@
+{
+  "name": "catalog",
+  "description": "Products catalog",
+  "private": true,
+  "scripts": {},
+  "author": "Dima",
+  "dependencies": {
+    "navigo": "^8.11.1",
+    "parcel": "^2.15.4",
+    "redom": "^4.3.0"
+  }
+}

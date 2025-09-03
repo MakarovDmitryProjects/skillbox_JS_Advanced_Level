@@ -1,0 +1,39 @@
+<!-- Только всплытие -->
+<div id="top">
+  <ul id="list">
+    <li id="item">
+      Элемент с обработчиком
+    </li>
+  </ul>
+</div>
+<script>
+  ["top", "list", "item"].forEach(id => {
+    document.getElementById(id).addEventListener("click", event => {
+      console.log(id);
+    });
+  });
+</script>
+
+<!-- Погружение и всплытие -->
+<div id="top">
+  <ul id="list">
+    <li id="item">
+      Элемент с обработчиком
+    </li>
+  </ul>
+</div>
+<script>
+  ["top", "list", "item"].forEach(id => {
+    const element = document.getElementById(id);
+    // передаем в 3-й параметр {capture: true}б или просто true,
+    // чтобы событие выполнилось на стадии захвата
+    element.addEventListener("click", event => {
+      console.log("Погружаюсь", id);
+    }, {capture: true}); // можно передать просто true
+    // и добавим обычный обработчик, чтобы увидеть порядок выполнения
+    element.addEventListener("click", event => {
+      console.log("Всплываю", id);
+    }, {capture: false}); // можно передать просто false
+  });
+</script>
+
